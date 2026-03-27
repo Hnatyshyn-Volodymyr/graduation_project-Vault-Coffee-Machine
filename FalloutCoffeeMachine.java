@@ -11,11 +11,11 @@ package graduation_project;
 import java.util.Scanner;
 
 class Coffee {
-    String name;
-    int water;
-    int milk;
-    int beans;
-    int price;
+    String name;    // drink name
+    int water;      // required water (ml)
+    int milk;       // required milk (ml)
+    int beans;      // required coffee beans (g)
+    int price;      // cost in caps
 
     Coffee(String name, int water, int milk, int beans, int price) {
         this.name = name;
@@ -35,6 +35,7 @@ class CoffeeMachine {
 
     private final Scanner scanner = new Scanner(System.in);
 
+    // Menu of available drinks
     private final Coffee[] drinks = {
             new Coffee("Nuka Espresso", 250, 0, 16, 4),
             new Coffee("Rad Latte", 350, 75, 20, 7),
@@ -49,6 +50,7 @@ class CoffeeMachine {
         this.money = money;
     }
 
+    // Main loop for user interaction
     public void start() {
         System.out.println("=== Welcome to Vault Coffee Machine 101! ===");
         System.out.println("Pip-Boy says: 'Let's brew some atomic energy!'");
@@ -57,11 +59,11 @@ class CoffeeMachine {
             System.out.println("\nWrite action (buy, fill, take, remaining, exit):");
             String action = scanner.next();
             switch (action) {
-                case "buy" -> buy();
-                case "fill" -> fill();
-                case "take" -> take();
-                case "remaining" -> remaining();
-                case "exit" -> {
+                case "buy" -> buy();                // serve a coffee
+                case "fill" -> fill();              // refill supplies
+                case "take" -> take();              // collect money
+                case "remaining" -> remaining();    // show remaining supplies
+                case "exit" -> {                    // exit the program
                     System.out.println("Signing off. May your caps be plentiful!");
                     return;
                 }
@@ -110,7 +112,8 @@ class CoffeeMachine {
             System.out.println("Vault says: 'Numbers only, Vault dweller!'");
         }
     }
-
+    
+    // Check if enough resources are available for the selected coffee
     private boolean hasResources(Coffee coffee) {
         if (water < coffee.water) {
             System.out.println("Oops! No water left. Even a Nuka-Cola can't fix this!");
@@ -131,6 +134,7 @@ class CoffeeMachine {
         return true;
     }
 
+    // Deduct resources and serve the coffee
     private void makeCoffee(Coffee coffee) {
         water -= coffee.water;
         milk -= coffee.milk;
@@ -140,6 +144,7 @@ class CoffeeMachine {
         System.out.println("Brew complete! Your " + coffee.name + " is radiating energy!");
     }
 
+    // Refill supplies
     private void fill() {
         System.out.println("Vault Engineer: How much water are you adding?");
         water += scanner.nextInt();
@@ -152,11 +157,13 @@ class CoffeeMachine {
         System.out.println("Vault says: Supplies updated. Ready for wasteland adventures!");
     }
 
+    // Collect money earned from coffee sales
     private void take() {
         System.out.println("You took $" + money + ". Spend wisely in the Wasteland!");
         money = 0;
     }
 
+    // Display remaining supplies
     private void remaining() {
         System.out.println("\n=== Vault Coffee Machine Status ===");
         System.out.println(water + " ml of water");
@@ -168,6 +175,7 @@ class CoffeeMachine {
     }
 }
 
+// Main class to run the coffee machine
 public class FalloutCoffeeMachine {
     public static void main(String[] args) {
         CoffeeMachine machine = new CoffeeMachine(400, 540, 120, 9, 550);
